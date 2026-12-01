@@ -1,7 +1,7 @@
 CC      = gcc
-CFLAGS  = -Wall -Wextra -std=c99 -g
+CFLAGS  = -Wall -Wextra -std=c99 -g -pthread
 TARGET  = dotsboxes
-OBJS    = main.o game.o board.o display.o bot.o
+OBJS    = main.o game.o board.o display.o bot.o net.o
 PREFIX  = /usr/local
 
 all: $(TARGET)
@@ -34,3 +34,6 @@ clean:
 
 bot.o: bot.c bot.h board.h
 game.o: bot.h
+net.o: net.c net.h
+main.o: net.h
+game.o: net.h
