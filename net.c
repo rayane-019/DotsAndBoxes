@@ -83,7 +83,9 @@ int net_send_move(int fd, int r1, int c1, int r2, int c2)
     char msg[32];
     int len = snprintf(msg, sizeof msg, "%d %d %d %d\n", r1, c1, r2, c2);
 
-    return send(fd, msg, len, 0) == len ? 0 : -1;
+    /* MSG_NOSIGNAL: if the other player is gone, send() returns -1
+     * instead of the kernel killing our game with SIGPIPE. */
+    return send(fd, msg, len, MSG_NOSIGNAL) == len ? 0 : -1;
 }
 
 /* ---------- receiver thread + queue protected by a lock ---------- */
