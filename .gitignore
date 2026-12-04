@@ -1,3 +1,4 @@
 # Build output
 *.o
 dotsboxes
+tests/bot_match
