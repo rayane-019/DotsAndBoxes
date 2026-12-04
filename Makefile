@@ -28,12 +28,19 @@ valgrind: $(TARGET)
 	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./$(TARGET)
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -f $(OBJS) $(TARGET) tests/bot_match
 
-.PHONY: all install valgrind clean
+.PHONY: all install valgrind clean test
 
 bot.o: bot.c bot.h board.h
 game.o: bot.h
 net.o: net.c net.h
 main.o: net.h
 game.o: net.h
+
+# Bot tests (tests/): minimax against three other players
+tests/bot_match: tests/bot_match.c tests/opponents.c tests/opponents.h board.o bot.o
+	$(CC) $(CFLAGS) -I. -o $@ tests/bot_match.c tests/opponents.c board.o bot.o
+
+test: $(TARGET) tests/bot_match
+	sh tests/run_tests.sh
